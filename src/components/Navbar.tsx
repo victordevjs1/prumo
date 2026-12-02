@@ -1,7 +1,7 @@
-// language: TypeScript, file: src/components/Navbar.tsx, target: Página Prumo
-// B7 — navbar flutuante, descolada do topo, centrada e dimensionada ao conteúdo,
-// com superfície translúcida e blur. O toggle abre e fecha com transformação do ícone,
-// o painel mobile ocupa a altura inteira, e os links entram em stagger de 60ms.
+// language: TypeScript, file: src/components/Navbar.tsx, target: Página Prumo (dark-tech)
+// Navbar flutuante no tema dark: superfície de painel com hairline, blur e um fio de
+// sinal na base quando a página está rolada. O item ativo é marcado por um nó quadrado
+// verde e pelo label em mono, não por um fundo colorido — o vocabulário é de instrumento.
 
 import { useEffect, useState } from 'react'
 import { NAV_ITEMS, BRAND } from '../data/site'
@@ -16,9 +16,6 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const activeId = useActiveSection(SECTION_IDS)
 
-  // Passado o primeiro trecho de rolagem, a barra ganha contraste para não perder
-  // legibilidade sobre fundo escuro. Listener de scroll aqui é aceitável: só troca um
-  // booleano e o trabalho real (observers) roda à parte.
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24)
     onScroll()
@@ -26,7 +23,6 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Painel mobile aberto trava o scroll do documento e fecha no Esc.
   useEffect(() => {
     if (!isOpen) return
 
@@ -45,39 +41,30 @@ export function Navbar() {
   }, [isOpen])
 
   const shell = isScrolled
-    ? 'bg-prumo-offwhite/85 border-prumo-line shadow-[0_2px_20px_-12px_rgba(32,37,34,0.35)]'
-    : 'bg-prumo-offwhite/60 border-transparent'
+    ? 'bg-prumo-panel/85 border-prumo-line-bright shadow-[0_8px_40px_-16px_rgba(0,0,0,0.8)]'
+    : 'bg-prumo-panel/50 border-prumo-line'
 
   return (
     <>
-      {/* B10: link de salto para o conteúdo, primeiro elemento focável da página. */}
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-24 focus:top-24 focus:z-[60] focus:rounded-lg focus:bg-prumo-forest focus:px-24 focus:py-16 focus:text-white focus:button-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-24 focus:top-24 focus:z-[60] focus:rounded-lg focus:bg-signal focus:px-24 focus:py-16 focus:text-void focus:button-sm"
       >
         Pular para o conteúdo
       </a>
 
-      {/* O container do header é fixed e ocupa a faixa superior da viewport inteira.
-          Sem pointer-events-none, essa faixa transparente engole cliques em qualquer
-          coisa que passe por baixo — exatamente o que o navegador acusou ao tentar
-          clicar no botão do formulário com a página rolada. Só a pílula da navbar
-          volta a receber ponteiro. */}
+      {/* O container do header é fixed e ocupa a faixa superior. Só a pílula da navbar
+          recebe ponteiro, para não engolir cliques do conteúdo que passa por baixo. */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-16 pt-24 sm:pt-32">
         <nav
           aria-label="Navegação principal"
-          className={`pointer-events-auto flex w-full max-w-[1080px] items-center justify-between gap-24 rounded-2xl border px-24 py-16 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-prumo sm:px-32 ${shell}`}
+          className={`pointer-events-auto relative flex w-full max-w-[1120px] items-center justify-between gap-24 overflow-hidden rounded-xl border px-24 py-16 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-prumo sm:px-32 ${shell}`}
         >
-          <a
-            href="#topo"
-            className="rounded-md press"
-            aria-label={`${BRAND.name} — início`}
-          >
+          <a href="#topo" className="rounded-md press" aria-label={`${BRAND.name} — início`}>
             <Logo />
           </a>
 
-          {/* Desktop: navegação inline. O item ativo fica marcado, conforme B9. */}
-          <ul className="hidden items-center gap-12 lg:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.href.replace('#', '')
               return (
@@ -85,12 +72,20 @@ export function Navbar() {
                   <a
                     href={item.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`inline-flex rounded-md px-16 py-8 press button-sm ${
+                    className={`inline-flex items-center gap-8 rounded-md px-12 py-8 press button-sm transition-colors duration-300 ${
                       isActive
-                        ? 'text-prumo-forest bg-prumo-sage/25'
-                        : 'text-prumo-graphite/70 hover:text-prumo-graphite hover:bg-prumo-graphite/[0.05]'
+                        ? 'text-signal'
+                        : 'text-ink-muted hover:bg-white/[0.04] hover:text-ink'
                     }`}
                   >
+                    {/* Nó indicador: só o item ativo acende. */}
+                    <span
+                      aria-hidden="true"
+                      className={`size-[4px] shrink-0 rotate-45 transition-colors duration-300 ${
+                        isActive ? 'bg-signal' : 'bg-ink-ghost'
+                      }`}
+                      style={isActive ? { boxShadow: '0 0 6px rgba(61, 220, 151, 0.8)' } : undefined}
+                    />
                     {item.label}
                   </a>
                 </li>
@@ -101,7 +96,7 @@ export function Navbar() {
           <div className="flex items-center gap-12">
             <a
               href="#diagnostico"
-              className="hidden rounded-lg border border-prumo-forest bg-prumo-forest px-24 py-12 press button-sm text-white hover:border-prumo-forest-deep hover:bg-prumo-forest-deep sm:inline-flex"
+              className="hidden rounded-lg border border-signal bg-signal px-20 py-10 press button-sm text-void glow-signal hover:bg-signal-dim hover:border-signal-dim sm:inline-flex"
             >
               Agendar diagnóstico
             </a>
@@ -112,9 +107,8 @@ export function Navbar() {
               aria-expanded={isOpen}
               aria-controls="menu-mobile"
               aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-prumo-graphite/20 press text-prumo-graphite hover:bg-prumo-graphite/[0.05] lg:hidden"
+              className="inline-flex size-44 items-center justify-center rounded-lg border border-prumo-line-bright press text-ink-muted hover:border-ink-ghost hover:text-ink lg:hidden"
             >
-              {/* Transformação em vez de troca instantânea: o mesmo glifo gira e vira X. */}
               <span className="relative block size-[18px]">
                 <span
                   className={`absolute left-0 block h-[1.5px] w-[18px] rounded-full bg-current transition-transform duration-500 ease-prumo ${
@@ -129,16 +123,29 @@ export function Navbar() {
               </span>
             </button>
           </div>
+
+          {/* Fio de sinal na base da navbar: só aparece depois da primeira rolagem. */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-signal/60 to-transparent transition-opacity duration-500 ${
+              isScrolled ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         </nav>
       </header>
 
-      {/* B7 — menu mobile em painel de altura inteira, não dropdown. */}
+      {/* Menu mobile em painel de altura inteira */}
       <div
         id="menu-mobile"
         hidden={!isOpen}
-        className="fixed inset-0 z-40 bg-prumo-graphite/95 backdrop-blur-2xl lg:hidden"
+        className="fixed inset-0 z-40 bg-void/95 backdrop-blur-2xl lg:hidden"
       >
-        <div className="flex h-full flex-col justify-between px-24 pb-40 pt-[104px]">
+        <div
+          aria-hidden="true"
+          className="tech-grid pointer-events-none absolute inset-0 opacity-40"
+        />
+
+        <div className="relative flex h-full flex-col justify-between px-24 pb-40 pt-[104px]">
           <ul className="flex flex-col">
             {NAV_ITEMS.map((item, index) => {
               const isActive = activeId === item.href.replace('#', '')
@@ -148,10 +155,13 @@ export function Navbar() {
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                     style={{ transitionDelay: isOpen ? `${index * 60}ms` : '0ms' }}
-                    className={`block border-b border-prumo-line-dark py-24 transition-[opacity,transform] duration-500 ease-prumo heading-5 ${
+                    className={`flex items-center gap-16 border-b border-prumo-line py-24 transition-[opacity,transform] duration-500 ease-prumo heading-5 ${
                       isOpen ? 'translate-y-0 opacity-100' : 'translate-y-300 opacity-0'
-                    } ${isActive ? 'text-prumo-sage' : 'text-white/80'}`}
+                    } ${isActive ? 'text-signal' : 'text-ink-muted'}`}
                   >
+                    <span className="tech-label text-ink-faint">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                     {item.label}
                   </a>
                 </li>
@@ -163,12 +173,12 @@ export function Navbar() {
             <a
               href="#diagnostico"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-8 rounded-lg border border-white bg-white px-32 py-24 press button-md text-prumo-forest hover:bg-prumo-offwhite"
+              className="inline-flex items-center justify-center gap-8 rounded-lg border border-signal bg-signal px-32 py-24 press button-md text-void glow-signal hover:bg-signal-dim"
             >
               Agendar diagnóstico
               <Icon name="arrow-right" size={18} />
             </a>
-            <p className="caption-3 text-prumo-sage">
+            <p className="tech-label text-ink-faint">
               Diagnóstico de 30 minutos, sem custo e sem compromisso.
             </p>
           </div>

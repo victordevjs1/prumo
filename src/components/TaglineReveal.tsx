@@ -1,7 +1,9 @@
-// language: TypeScript, file: src/components/TaglineReveal.tsx, target: Página Prumo
-// B11 — seção obrigatória. Duas linhas de texto grande, cada palavra acendendo sozinha
-// ao cruzar a linha de gatilho, na ordem de leitura, na curva base. Sob movimento
-// reduzido o texto aparece inteiro de uma vez.
+// language: TypeScript, file: src/components/TaglineReveal.tsx, target: Página Prumo (dark-tech)
+// Seção de revelação da tagline. Duas linhas de texto grande, cada palavra acendendo
+// sozinha ao cruzar a linha de gatilho, na ordem de leitura, na curva base.
+// No dark as palavras apagadas ficam em grafite e as acesas em branco com um halo
+// verde-sinal mínimo — o texto lê como um sinal sendo decodificado.
+// Sob movimento reduzido o texto aparece inteiro de uma vez.
 
 import { useMemo } from 'react'
 import { TAGLINE_REVEAL } from '../data/site'
@@ -30,15 +32,35 @@ export function TaglineReveal() {
 
   return (
     <section
-      id="tagline" aria-labelledby="tagline-heading"
-      className="bg-prumo-graphite px-24 py-80 sm:px-32 sm:py-96"
+      id="tagline"
+      aria-labelledby="tagline-heading"
+      className="relative overflow-hidden bg-void px-24 py-80 sm:px-32 sm:py-96"
     >
-      <div className="mx-auto max-w-[1280px]">
+      {/* Grade técnica em opacidade mínima: a seção é escura, mas não é vazia. */}
+      <div
+        aria-hidden="true"
+        className="tech-grid pointer-events-none absolute inset-0 opacity-30"
+      />
+
+      <div className="relative mx-auto max-w-[1280px]">
         <h2 id="tagline-heading" className="sr-only">
           Por que a margem se perde
         </h2>
 
-        <p ref={containerRef} className="heading-3 max-w-[880px] text-white/25 sm:heading-2">
+        {/* Marcador de citação: três nós quadrados, convenção de leitura em console. */}
+        <div aria-hidden="true" className="mb-40 flex items-center gap-8">
+          <span className="size-[5px] rotate-45 bg-signal" />
+          <span className="h-px w-32 bg-prumo-line-bright" />
+          <span className="tech-label text-ink-faint">Leitura</span>
+        </div>
+
+        {/* Estado apagado = ink-faint (não ghost). O contraste com o aceso (branco) continua
+            óbvio, mas a palavra ainda é legível se o visitante parar de rolar no meio do
+            reveal — o que acontece com frequência em mobile. */}
+        <p
+          ref={containerRef}
+          className="heading-3 max-w-[900px] text-ink-faint sm:heading-2"
+        >
           {TAGLINE_REVEAL.lines.map((line, lineIndex) => (
             <span key={line} className="block">
               {line.split(' ').map((word, wordIndex) => {
@@ -53,7 +75,7 @@ export function TaglineReveal() {
                     }}
                     data-word-index={index}
                     className={`inline-block transition-colors duration-500 ease-prumo ${
-                      isActive ? 'text-white' : 'text-white/25'
+                      isActive ? 'text-white' : 'text-ink-faint'
                     }`}
                   >
                     {word}

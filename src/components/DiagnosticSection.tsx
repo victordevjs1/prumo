@@ -38,9 +38,18 @@ export function DiagnosticSection() {
     <section
       id="diagnostico"
       aria-labelledby="diagnostico-heading"
-      className="bg-prumo-forest px-24 py-80 sm:px-32 sm:py-96"
+      className="relative overflow-hidden bg-void px-24 py-80 sm:px-32 sm:py-96"
     >
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-64">
+      <div
+        aria-hidden="true"
+        className="tech-grid pointer-events-none absolute inset-0 opacity-30"
+      />
+      <div
+        aria-hidden="true"
+        className="tech-halo pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+      />
+
+      <div className="relative mx-auto flex max-w-[1280px] flex-col gap-64">
         <SectionHeading
           eyebrow={DIAGNOSTIC_SECTION.eyebrow}
           heading={DIAGNOSTIC_SECTION.heading}
@@ -70,25 +79,23 @@ function DiagnosticBrief() {
     <div className="flex flex-col gap-48">
       <ol className="flex flex-col gap-32">
         {DIAGNOSTIC_SECTION.whatHappens.map((item) => (
-          <li key={item.step} className="flex gap-24">
-            <span className="caption-3 tabular-nums text-prumo-sage">{item.step}</span>
+          <li key={item.step} className="flex gap-20">
+            <span className="tech-value shrink-0 text-[0.8125rem] text-signal">{item.step}</span>
             <div className="flex flex-col gap-8">
               <h3 className="title-3 text-white">{item.title}</h3>
-              <Prose text={item.detail} className="body-6 text-white/70" />
+              <Prose text={item.detail} className="body-6 text-ink-muted" />
             </div>
           </li>
         ))}
       </ol>
 
-      <div className="grid grid-cols-1 gap-40 border-t border-prumo-line-dark pt-40 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-40 border-t border-prumo-line pt-40 sm:grid-cols-2">
         <div className="flex flex-col gap-16">
-          <span className="caption-3 uppercase tracking-[0.14em] text-prumo-sage">
-            Quem deve agendar
-          </span>
+          <span className="tech-label text-signal">Quem deve agendar</span>
           <ul className="flex flex-col gap-12">
             {DIAGNOSTIC_SECTION.audience.map((item) => (
-              <li key={item} className="flex items-start gap-16 body-6 text-white/70">
-                <Icon name="check" size={15} className="mt-[3px] shrink-0 text-prumo-sage" />
+              <li key={item} className="flex items-start gap-12 body-6 text-ink-muted">
+                <Icon name="check" size={14} className="mt-[3px] shrink-0 text-signal" />
                 {item}
               </li>
             ))}
@@ -96,15 +103,13 @@ function DiagnosticBrief() {
         </div>
 
         <div className="flex flex-col gap-16">
-          <span className="caption-3 uppercase tracking-[0.14em] text-prumo-sage">
-            O que você não recebe
-          </span>
+          <span className="tech-label text-ice">O que você não recebe</span>
           <ul className="flex flex-col gap-12">
             {DIAGNOSTIC_SECTION.noCommitment.map((item) => (
-              <li key={item} className="flex items-start gap-16 body-6 text-white/70">
+              <li key={item} className="flex items-start gap-12 body-6 text-ink-muted">
                 <span
                   aria-hidden="true"
-                  className="mt-[7px] size-[5px] shrink-0 rounded-full bg-prumo-sage"
+                  className="mt-[7px] size-[5px] shrink-0 rotate-45 bg-ice/60"
                 />
                 {item}
               </li>
@@ -113,7 +118,7 @@ function DiagnosticBrief() {
         </div>
       </div>
 
-      <p className="body-6 border-t border-prumo-line-dark pt-40 text-white/60">
+      <p className="body-6 border-t border-prumo-line pt-40 text-ink-faint">
         {DIAGNOSTIC_SECTION.afterText}
       </p>
     </div>
@@ -189,14 +194,14 @@ function DiagnosticForm() {
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col gap-32 rounded-2xl border border-white/15 bg-white p-40 sm:p-48">
-        <span className="inline-flex size-10 items-center justify-center rounded-full bg-prumo-sage/30 text-prumo-forest">
+      <div className="tech-panel tech-corners flex flex-col gap-32 rounded-xl p-40 sm:p-48">
+        <span className="inline-flex size-40 items-center justify-center rounded-lg border border-signal/40 bg-signal/15 text-signal">
           <Icon name="check" size={20} />
         </span>
 
-        <div className="flex flex-col gap-16">
-          <h3 className="heading-5 text-prumo-graphite">{FORM_COPY.successTitle}</h3>
-          <p className="body-6 text-prumo-graphite/70">{FORM_COPY.successBody}</p>
+        <div className="flex flex-col gap-12">
+          <h3 className="heading-5 text-ink">{FORM_COPY.successTitle}</h3>
+          <p className="body-6 text-ink-muted">{FORM_COPY.successBody}</p>
         </div>
 
         <div className="flex flex-col gap-16 sm:flex-row">
@@ -205,15 +210,15 @@ function DiagnosticForm() {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-8 rounded-lg border border-prumo-forest bg-prumo-forest px-32 py-24 press button-sm text-white hover:bg-prumo-forest-deep"
+              className="inline-flex items-center justify-center gap-8 rounded-lg border border-signal bg-signal px-32 py-20 press button-sm text-void glow-signal hover:bg-signal-dim"
             >
               {FORM_COPY.successWhatsapp}
-              <Icon name="arrow-up-right" size={16} />
+              <Icon name="arrow-up-right" size={15} />
             </a>
           ) : (
-            <p className="rounded-lg border border-dashed border-prumo-neutral/70 bg-prumo-sage/15 px-24 py-16 caption-4 text-prumo-graphite/80">
+            <p className="rounded-lg border border-dashed border-amber-400/40 bg-amber-400/[0.07] px-24 py-16 caption-4 text-amber-200/80">
               Número de WhatsApp ainda não configurado. Substitua
-              <code className="mx-2 rounded-sm bg-prumo-offwhite px-2">
+              <code className="tech-value mx-4 rounded-sm bg-void px-4 text-amber-300">
                 CONTACT.whatsappNumber
               </code>
               em src/data/site.ts para ativar o envio.
@@ -223,7 +228,7 @@ function DiagnosticForm() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center justify-center rounded-lg border border-prumo-graphite/25 px-32 py-24 press button-sm text-prumo-graphite hover:border-prumo-graphite/60"
+            className="inline-flex items-center justify-center rounded-lg border border-prumo-line-bright px-32 py-20 press button-sm text-ink-muted transition-colors duration-300 hover:border-ink-ghost hover:text-ink"
           >
             Enviar outra solicitação
           </button>
@@ -237,19 +242,19 @@ function DiagnosticForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="form-heading"
-      className="flex flex-col gap-40 rounded-2xl border border-white/15 bg-white p-40 sm:p-48"
+      className="tech-panel tech-corners flex flex-col gap-32 rounded-xl p-40 sm:p-48"
     >
-      <div className="flex flex-col gap-16">
-        <h3 id="form-heading" className="heading-5 text-prumo-graphite">
+      <div className="flex flex-col gap-12">
+        <h3 id="form-heading" className="heading-5 text-ink">
           {FORM_COPY.heading}
         </h3>
-        <p className="body-6 text-prumo-graphite/65">{FORM_COPY.subheading}</p>
+        <p className="body-6 text-ink-muted">{FORM_COPY.subheading}</p>
       </div>
 
       {/* Vaga de agenda — elemento demonstrativo, sinalizado como tal. */}
       {AGENDA.isDemo ? (
-        <p className="flex items-start gap-16 rounded-lg border border-dashed border-prumo-neutral/70 bg-prumo-sage/15 px-24 py-16 caption-4 text-prumo-graphite/80">
-          <Icon name="alert" size={16} className="mt-[1px] shrink-0 text-prumo-forest" />
+        <p className="flex items-start gap-16 rounded-lg border border-dashed border-amber-400/40 bg-amber-400/[0.07] px-20 py-12 caption-4 text-amber-200/80">
+          <Icon name="alert" size={15} className="mt-[1px] shrink-0 text-amber-300" />
           Agenda demonstrativa: {AGENDA.slotsLabel} vagas em {AGENDA.monthLabel}. Não é
           escassez real e deve ser editada em src/data/site.ts.
         </p>
@@ -312,9 +317,9 @@ function DiagnosticForm() {
           className="sm:col-span-2"
         />
 
-        <div className="flex flex-col gap-12 sm:col-span-2">
-          <label htmlFor="challenge" className="caption-3 uppercase tracking-[0.12em] text-prumo-graphite/60">
-            Principal desafio <span className="text-prumo-graphite/40">(opcional)</span>
+        <div className="flex flex-col gap-8 sm:col-span-2">
+          <label htmlFor="challenge" className="tech-label text-ink-faint">
+            Principal desafio <span className="text-ink-faint">(opcional)</span>
           </label>
           <textarea
             id="challenge"
@@ -324,7 +329,7 @@ function DiagnosticForm() {
             onChange={handleChange}
             onBlur={handleBlur}
             placeholder="Ex.: margem caindo com receita crescendo e fechamento contábil sempre atrasado."
-            className="w-full resize-y rounded-lg border border-prumo-graphite/20 bg-prumo-offwhite/60 px-24 py-16 body-6 text-prumo-graphite placeholder:text-prumo-graphite/40 transition-colors duration-300 ease-prumo focus:border-prumo-forest focus:bg-white focus:outline-none"
+            className="w-full resize-y rounded-lg border border-prumo-line-bright bg-void/60 px-20 py-12 body-6 text-ink placeholder:text-ink-ghost transition-colors duration-300 ease-prumo focus:border-signal focus:bg-void focus:outline-none"
           />
         </div>
       </div>
@@ -333,12 +338,12 @@ function DiagnosticForm() {
       {status === 'error' ? (
         <div
           role="alert"
-          className="flex items-start gap-16 rounded-lg border border-prumo-graphite/25 bg-prumo-offwhite px-24 py-16"
+          className="flex items-start gap-16 rounded-lg border border-amber-400/40 bg-amber-400/[0.07] px-20 py-16"
         >
-          <Icon name="alert" size={17} className="mt-[1px] shrink-0 text-prumo-graphite" />
-          <div className="flex flex-col gap-2">
-            <span className="body-4 text-prumo-graphite">{FORM_COPY.errorTitle}</span>
-            <span className="caption-2 text-prumo-graphite/70">{FORM_COPY.errorBody}</span>
+          <Icon name="alert" size={16} className="mt-[1px] shrink-0 text-amber-300" />
+          <div className="flex flex-col gap-4">
+            <span className="body-4 text-amber-200">{FORM_COPY.errorTitle}</span>
+            <span className="caption-2 text-amber-200/70">{FORM_COPY.errorBody}</span>
           </div>
         </div>
       ) : null}
@@ -346,39 +351,39 @@ function DiagnosticForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="inline-flex w-full items-center justify-center gap-8 rounded-lg border border-prumo-forest bg-prumo-forest px-32 py-24 press button-md text-white hover:border-prumo-forest-deep hover:bg-prumo-forest-deep disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-8 rounded-lg border border-signal bg-signal px-32 py-20 press button-md text-void glow-signal hover:bg-signal-dim hover:border-signal-dim disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === 'submitting' ? (
           <>
             {/* Skeleton em vez de spinner: barra que corre, alinhada ao layout real. */}
             <span
               aria-hidden="true"
-              className="h-[2px] w-6 overflow-hidden rounded-full bg-white/30"
+              className="h-[2px] w-6 overflow-hidden rounded-full bg-void/30"
             >
-              <span className="block h-full w-1/2 animate-[loading_900ms_ease-in-out_infinite] rounded-full bg-white" />
+              <span className="block h-full w-1/2 animate-[loading_900ms_ease-in-out_infinite] rounded-full bg-void" />
             </span>
             {FORM_COPY.submitting}
           </>
         ) : (
           <>
             {FORM_COPY.submit}
-            <Icon name="arrow-right" size={18} />
+            <Icon name="arrow-right" size={17} />
           </>
         )}
       </button>
 
-      <ul className="flex flex-wrap gap-x-32 gap-y-12">
+      <ul className="flex flex-wrap gap-x-24 gap-y-12">
         {FORM_COPY.trust.map((item) => (
-          <li key={item} className="flex items-center gap-12 caption-5 text-prumo-graphite/60">
-            <Icon name="check" size={14} className="shrink-0 text-prumo-forest" />
+          <li key={item} className="flex items-center gap-8 caption-5 text-ink-faint">
+            <Icon name="check" size={13} className="shrink-0 text-signal" />
             {item}
           </li>
         ))}
       </ul>
 
-      <div className="flex flex-col gap-12 border-t border-prumo-line pt-32">
-        <p className="caption-5 text-prumo-graphite/55">{FORM_COPY.privacy}</p>
-        <p className="caption-5 text-prumo-graphite/45">
+      <div className="flex flex-col gap-8 border-t border-prumo-line pt-24">
+        <p className="caption-5 text-ink-faint">{FORM_COPY.privacy}</p>
+        <p className="caption-5 text-ink-faint">
           {FORM_COPY.demoNotice}
           {!whatsappReady ? ' O número ainda não foi configurado.' : ''}
         </p>
@@ -423,11 +428,11 @@ function Field({
   const errorId = `${name}-erro`
 
   return (
-    <div className={`flex flex-col gap-12 ${className}`}>
-      <label htmlFor={name} className="caption-3 uppercase tracking-[0.12em] text-prumo-graphite/60">
+    <div className={`flex flex-col gap-8 ${className}`}>
+      <label htmlFor={name} className="tech-label text-ink-faint">
         {label}
         {required ? (
-          <span className="ml-2 text-prumo-forest" aria-hidden="true">
+          <span className="ml-4 text-signal" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -446,15 +451,15 @@ function Field({
         required={required}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`w-full rounded-lg border bg-prumo-offwhite/60 px-24 py-16 body-6 text-prumo-graphite placeholder:text-prumo-graphite/40 transition-colors duration-300 ease-prumo focus:bg-white focus:outline-none ${
+        className={`w-full rounded-lg border bg-void/60 px-20 py-12 body-6 text-ink placeholder:text-ink-ghost transition-colors duration-300 ease-prumo focus:bg-void focus:outline-none ${
           error
-            ? 'border-prumo-graphite/60 bg-prumo-offwhite'
-            : 'border-prumo-graphite/20 focus:border-prumo-forest'
+            ? 'border-amber-400/60 bg-amber-400/[0.05]'
+            : 'border-prumo-line-bright focus:border-signal'
         }`}
       />
 
       {error ? (
-        <span id={errorId} role="alert" className="caption-5 text-prumo-graphite">
+        <span id={errorId} role="alert" className="caption-5 text-amber-300">
           {error}
         </span>
       ) : null}

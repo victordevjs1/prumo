@@ -1,6 +1,16 @@
-// language: TypeScript, file: src/data/site.ts, target: Página Prumo
+// language: TypeScript, file: src/data/site.ts, target: Página Prumo (dark-tech)
 // Fonte única de verdade da página. Todo texto comercial fica aqui — nenhum componente
 // escreve copy inline. O que depende de dado real está marcado com {{placeholder}}.
+//
+// COPY — decisões tomadas com a skill de landing page:
+//  · Headline do hero segue o framework WIIFM + contraste (feature com benefício):
+//    antes era uma frase de efeito ("Decidir com número na mão, não com sensação") que
+//    passava no teste de 5 segundos apenas parcialmente — ela diz o como, não o que se
+//    ganha. A nova nomeia o resultado (margem que sobra, fechamento no prazo) e mantém
+//    o contraste como assinatura de voz.
+//  · Sub-headline usa Pain Point + Solution (PAS abreviado): dor primeiro, solução em
+//    seguida, com o diferencial (o ritual fica depois que a consultoria sai).
+//  · Cada seção tem eyebrow em mono e contador, para a página ler como documento indexado.
 
 import type { NavItem } from '../types'
 
@@ -8,17 +18,13 @@ import type { NavItem } from '../types'
  * Dados de contato e agenda.
  *
  * ATENÇÃO: nada aqui é real. Antes de publicar, substitua cada campo.
- * O formulário de diagnóstico monta a mensagem a partir destes valores.
  */
 export const CONTACT = {
-  /** Número no formato internacional, apenas dígitos: 55 + DDD + número. */
   whatsappNumber: '{{whatsapp_numero}}',
-  /** Mesmo número formatado para exibição. */
   whatsappDisplay: '{{whatsapp_exibicao}}',
   email: '{{email_contato}}',
   phone: '{{telefone_contato}}',
   city: '{{cidade_atendimento}}',
-  /** Faixa de horário de atendimento exibida no rodapé. */
   hours: '{{horario_atendimento}}',
 } as const
 
@@ -38,21 +44,30 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const BRAND = {
   name: 'Método Prumo',
-  /** Assinatura curta usada na navbar. */
   short: 'Prumo',
   tagline: 'Clareza financeira para decisões empresariais',
 } as const
 
+/** Barra de status do topo: o que a operação entrega, em três leituras. */
+export const STATUS_BAR = {
+  items: [
+    { label: 'Base conciliada', value: '12 meses' },
+    { label: 'Fechamento', value: 'D+5' },
+    { label: 'Diagnóstico', value: '30 min' },
+  ],
+  status: 'Agenda aberta',
+} as const
+
 export const HERO = {
   eyebrow: 'Consultoria financeira e estratégica para empresas',
-  headline: 'Decidir com número na mão, não com sensação',
+  /** WIIFM: o resultado antes do método. */
+  headline: 'Pare de decidir no escuro sobre margem, preço e caixa',
   subheadline:
-    'O Método Prumo organiza a informação financeira da sua empresa, identifica onde a margem está vazando e implanta um ritual de gestão que sustenta a decisão depois que a consultoria sai.',
+    'O Método Prumo reconstrói a base financeira da sua empresa em quatro etapas, mede onde a margem está vazando e implanta o ritual de gestão que sustenta a decisão depois que a consultoria sai. Doze meses de histórico conciliado, um dono por indicador, fechamento no prazo.',
   ctaPrimary: 'Agendar diagnóstico',
   ctaSecondary: 'Ver o método',
   proofLine:
-    'Diagnóstico de 30 minutos, sem custo e sem compromisso. Conduzido por quem vai executar o trabalho.',
-  /** Credibilidade sem número inventado: afirma o que a empresa é, não o que ela rendeu. */
+    'Diagnóstico de 30 minutos, sem custo e sem compromisso. Conduzido por quem vai executar o trabalho, não por pré-venda.',
   credentials: [
     'Atuação direta com sócios e diretoria',
     'Diagnóstico antes de qualquer proposta',
@@ -60,15 +75,29 @@ export const HERO = {
   ],
 } as const
 
-/** Coluna do painel ilustrativo do hero. Réguas e tipografia literais: 8 / 12 / 20 / 32. */
+/**
+ * Painel do hero: leitura de estrutura de resultado.
+ * Réguas e valores são ilustrativos — a caption deixa isso explícito.
+ * `tone` define a cor da barra: 'base' (cinza), 'warn' (âmbar), 'signal' (verde).
+ */
 export const HERO_PANEL = {
+  title: 'Estrutura de resultado',
+  window: 'Últimos 12 meses',
   caption: 'Composição ilustrativa. Não representa resultado de cliente.',
   rows: [
-    { id: 'receita', label: 'Receita', mark: 'R$ 4.812.400', width: 1 },
-    { id: 'custo', label: 'Custo variável', mark: 'R$ 2.907.100', width: 0.604 },
-    { id: 'fixo', label: 'Custo fixo', mark: 'R$ 1.104.800', width: 0.23 },
-    { id: 'margem', label: 'Margem de contribuição', mark: 'R$ 800.500', width: 0.166 },
+    { id: 'receita', label: 'Receita', mark: 'R$ 4.812.400', width: 1, tone: 'base' as const },
+    { id: 'custo', label: 'Custo variável', mark: 'R$ 2.907.100', width: 0.604, tone: 'base' as const },
+    { id: 'fixo', label: 'Custo fixo', mark: 'R$ 1.104.800', width: 0.23, tone: 'warn' as const },
+    { id: 'margem', label: 'Margem de contribuição', mark: 'R$ 800.500', width: 0.166, tone: 'signal' as const },
   ],
+  /** Leitura de caixa: o descasamento que o diagnóstico procura primeiro. */
+  cash: {
+    label: 'Ciclo de caixa',
+    received: 'R$ 3.410.000',
+    paid: 'R$ 3.905.000',
+    delta: '−R$ 495.000',
+    note: 'Descasamento no período',
+  },
   flags: [
     'Centro de custo sem responsável',
     'Preço revisado pela última vez em 20/10',
@@ -76,9 +105,7 @@ export const HERO_PANEL = {
   ],
 } as const
 
-/** B11 — seção obrigatória de revelação da tagline, palavra por palavra. */
 export const TAGLINE_REVEAL = {
-  /** Quebra por linha é intencional: cada linha é um pensamento. */
   lines: [
     'A maior parte das empresas não perde margem por decisão ruim.',
     'Perde por decidir tarde, com informação que já não corresponde ao que aconteceu na operação.',
@@ -98,7 +125,7 @@ export const CREDIBILITY_STRIP = {
 
 export const PROBLEM_SECTION = {
   eyebrow: 'O ponto de partida',
-  heading: 'Sintomas que costumam chegar junto com o pedido de diagnóstico',
+  heading: 'Cinco sintomas que quase sempre chegam juntos',
   lead:
     'Quando o problema aparece na conversa, ele quase nunca vem sozinho. Os cinco abaixo descrevem a mesma raiz: informação financeira dispersa demais para sustentar uma decisão no tempo certo.',
   symptoms: [

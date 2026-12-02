@@ -1,61 +1,107 @@
-/* language: CSS, file: src/index.css, runtime: Tailwind CSS 4 (CSS-first), target: Página Prumo
+/* language: CSS, file: src/index.css, runtime: Tailwind CSS 4 (CSS-first), target: Página Prumo — tema dark-tech
  * *No Tailwind 4 o tema vive no CSS via @theme, não em tailwind.config.js. Todo token declarado
- *  aqui vira utilitário automaticamente (bg-prumo-*, text-ink-*, etc). A escala tipográfica e a
- *  escala de espaçamento da skill NÃO são redeclaradas: os defaults do Tailwind já são a fonte.
+ *  aqui vira utilitário automaticamente (bg-prumo-*, text-ink-*, etc).
+ *
+ *  DIREÇÃO: dark mode tecnológico. A base é grafite profundo (quase preto), o verde da marca
+ *  sobe para um verde sinal luminoso, e a "tecnologia" aparece em quatro lugares concretos:
+ *  grade técnica de fundo, hairlines de 1px, tipografia mono tabular nos números e glow
+ *  contido em elementos de estado. Não é cyberpunk: é instrumento de precisão no escuro.
  */
 
 @import 'tailwindcss';
 
 @theme {
   /* ------------------------------------------------------------------
-   * Escala de espaçamento (skill B2), ancorada em pixel.
+   * Escala de espaçamento. Fixando --spacing em 1px, o número da classe
+   * passa a ser literalmente o valor em pixel.
    *
-   * No Tailwind 4 cada utilitário de espaço é calc(var(--spacing) * N). Com o
-   * --spacing padrão de 0.25rem, `p-300` valeria 1200px — quatro vezes o
-   * pretendido. Fixando --spacing em 1px, o número da classe passa a ser
-   * literalmente o valor em pixel, e a tabela da skill fica legível:
-   * p-2, p-4, p-8, p-12, p-16, p-24, p-32, p-40, p-48, p-64, p-80, p-96.
-   *
-   * Nenhum valor intermediário é permitido. Se um espaçamento não está nesta
-   * lista, ele não existe no sistema.
+   * ATENÇÃO — armadilha conhecida: como --spacing vale 1px, TODA classe de
+   * dimensão numérica do Tailwind passa a ser N pixels. `size-10` são 10px,
+   * não 40px como no Tailwind padrão. Isso é desejado em padding (p-32 = 32px),
+   * mas quebra silenciosamente um controle: um `size-10` num botão vira um
+   * alvo de 10px, impossível de tocar no celular.
+   * Regra do projeto: em controle interativo, escreva sempre o valor real
+   * (`size-44` para o botão de menu) e nunca confie na escala default.
+   * Antes de publicar, varrer o src por `size-\d+` e conferir cada um.
    * ------------------------------------------------------------------ */
   --spacing: 1px;
 
-  /* ---- Paleta Prumo (skill B4: fundos sempre flat, sem gradiente) ---- */
-  --color-prumo-graphite: #202522;
-  --color-prumo-forest: #193c34;
-  --color-prumo-forest-deep: #122b26;
-  --color-prumo-offwhite: #f5f3ee;
-  --color-prumo-neutral: #8a8d88;
-  --color-prumo-sage: #a9b9aa;
-  --color-prumo-line: #dcd8cf;
-  --color-prumo-line-dark: #333a36;
+  /* ---- Paleta dark-tech -------------------------------------------
+   * A base desce para grafite profundo. As superfícies são degraus de
+   * luminância (base → painel → elevação), nunca cores diferentes.
+   * ------------------------------------------------------------------ */
 
-  /* ---- Tipografia: Manrope, única família do site (B1: uma typeface por site) ---- */
+  /* Superfícies: do mais profundo ao mais elevado */
+  --color-void: #05070a;
+  --color-prumo-base: #0a0e13;
+  --color-prumo-panel: #10161d;
+  --color-prumo-elevated: #161e27;
+  --color-prumo-overlay: #1c2632;
+
+  /* Hairlines: o traço do instrumento. Sutil, sempre 1px. */
+  --color-prumo-line: #1e2833;
+  --color-prumo-line-bright: #2a3846;
+
+  /* Verde-sinal: a marca agora é uma luz, não uma tinta. */
+  --color-signal: #3ddc97;
+  --color-signal-dim: #2a9d6e;
+  --color-signal-deep: #0f3d2c;
+  --color-signal-glow: rgba(61, 220, 151, 0.35);
+
+  /* Acento secundário: ciano frio para dados e estados neutros */
+  --color-ice: #5ec8f0;
+  --color-ice-dim: #2b7fa6;
+
+  /* Texto sobre dark.
+   * As três camadas de texto foram calibradas para WCAG AA sobre #0a0e13 e sobre o
+   * painel #10161d. ink-ghost NÃO é cor de texto legível por padrão: ela existe só para
+   * elementos decorativos (nós, divisores, grade). Texto real usa ink, ink-muted ou
+   * ink-faint — as três passam AA em corpo pequeno. */
+  --color-ink: #eef3f8;
+  --color-ink-muted: #b3c0cd;
+  --color-ink-faint: #93a1b0;
+  --color-ink-ghost: #5a6875;
+
+  /* Compatibilidade com a paleta antiga: reapontada para o dark.
+     Os componentes que ainda referenciam prumo-forest/graphite continuam
+     coerentes enquanto a migração acontece. */
+  --color-prumo-graphite: #e8eef4;
+  --color-prumo-forest: #3ddc97;
+  --color-prumo-forest-deep: #2a9d6e;
+  --color-prumo-offwhite: #0a0e13;
+  --color-prumo-neutral: #63707e;
+  --color-prumo-sage: #5ec8f0;
+  --color-prumo-line-dark: #1e2833;
+
+  /* ---- Tipografia -------------------------------------------------
+   * Duas famílias: uma humanista para leitura, uma mono para dado.
+   * A mono não é decorativa: ela marca todo número, label técnico,
+   * índice de etapa e métrica. É o que faz a página ler como sistema.
+   * ------------------------------------------------------------------ */
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
 
-  /* ---- Curva base de movimento (B7) ---- */
+  /* ---- Curvas de movimento ---- */
   --ease-prumo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* compensa a navbar flutuante ao pular para âncoras */
     scroll-padding-top: 7rem;
+    color-scheme: dark;
   }
 
   body {
-    background-color: var(--color-prumo-offwhite);
-    color: var(--color-prumo-graphite);
+    background-color: var(--color-prumo-base);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* B10: nenhum overflow horizontal em 375px */
     overflow-x: hidden;
   }
 
-  /* B1: nenhum itálico em lugar algum da interface */
   em,
   i,
   address {
@@ -63,25 +109,30 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-prumo-forest);
+    outline: 2px solid var(--color-signal);
     outline-offset: 2px;
     border-radius: 2px;
   }
 
   ::selection {
-    background-color: var(--color-prumo-sage);
-    color: var(--color-prumo-graphite);
+    background-color: var(--color-signal);
+    color: var(--color-void);
+  }
+
+  /* Scrollbar afinada ao tema. Sem isso a barra clara do SO rasga o dark. */
+  * {
+    scrollbar-color: var(--color-prumo-line-bright) var(--color-prumo-base);
+    scrollbar-width: thin;
   }
 }
 
 @layer components {
   /* ---------------------------------------------------------------
-   * B1 — Text styles nomeados. Cada estilo é definido UMA vez aqui e
-   * aplicado por nome. Nenhum elemento recebe size+weight solto.
+   * Text styles nomeados. Definidos uma vez, aplicados por nome.
    * --------------------------------------------------------------- */
 
   .heading-1 {
-    font-size: 3.75rem; /* text-6xl */
+    font-size: 3.75rem;
     line-height: 1;
     font-weight: 600;
     letter-spacing: -0.03em;
@@ -89,7 +140,7 @@
   }
 
   .heading-2 {
-    font-size: 3rem; /* text-5xl */
+    font-size: 3rem;
     line-height: 1.05;
     font-weight: 600;
     letter-spacing: -0.025em;
@@ -97,7 +148,7 @@
   }
 
   .heading-3 {
-    font-size: 2.25rem; /* text-4xl */
+    font-size: 2.25rem;
     line-height: 2.5rem;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -105,7 +156,7 @@
   }
 
   .heading-4 {
-    font-size: 1.875rem; /* text-3xl */
+    font-size: 1.875rem;
     line-height: 2.25rem;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -113,7 +164,7 @@
   }
 
   .heading-5 {
-    font-size: 1.5rem; /* text-2xl */
+    font-size: 1.5rem;
     line-height: 2rem;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -121,146 +172,145 @@
   }
 
   .heading-6 {
-    font-size: 1.25rem; /* text-xl */
+    font-size: 1.25rem;
     line-height: 1.75rem;
     font-weight: 600;
     text-wrap: balance;
   }
 
-  .title-1 {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-    font-weight: 500;
-  }
+  .title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+  .title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+  .title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+  .title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 
-  .title-2 {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-    font-weight: 500;
-  }
+  .body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-wrap: pretty; }
+  .body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-wrap: pretty; }
+  .body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
+  .body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; text-wrap: pretty; }
+  .body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-wrap: pretty; }
+  .body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
 
-  .title-3 {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    font-weight: 500;
-  }
+  .button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+  .button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; letter-spacing: -0.005em; }
+  .button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+  .button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
 
-  .title-4 {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
-  }
+  .caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+  .caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+  .caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+  .caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
 
-  .title-5 {
-    font-size: 0.75rem;
+  /* ---------------------------------------------------------------
+   * Camada TEC: o vocabulário visual que faz a página ler como sistema.
+   * --------------------------------------------------------------- */
+
+  /* Label técnico: mono, caixa alta, tracking largo. Usado em todo
+     eyebrow, rótulo de campo e índice de etapa — é o que dá o tom. */
+  .tech-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     line-height: 1rem;
     font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
   }
 
-  .body-1 {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    font-weight: 600;
-    text-wrap: pretty;
+  /* Dado numérico: mono tabular. Todo número da página usa esta classe,
+     para que as colunas alinhem e o valor pareça instrumento, não prosa. */
+  .tech-value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
   }
 
-  .body-2 {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    font-weight: 500;
-    text-wrap: pretty;
+  /* Painel: a superfície padrão do sistema. Borda hairline + fundo
+     elevado + brilho interno no topo, que simula luz vindo de cima. */
+  .tech-panel {
+    background-color: var(--color-prumo-panel);
+    border: 1px solid var(--color-prumo-line);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
   }
 
-  .body-3 {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    font-weight: 400;
-    text-wrap: pretty;
+  /* Cantos de mira: os quatro cantos de um painel ganham um L de 8px.
+     É a convenção visual de "alvo sendo medido" — HUD, não enfeite. */
+  .tech-corners {
+    position: relative;
   }
 
-  .body-4 {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 600;
-    text-wrap: pretty;
+  .tech-corners::before,
+  .tech-corners::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    border-color: var(--color-signal);
+    opacity: 0.55;
   }
 
-  .body-5 {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
-    text-wrap: pretty;
+  .tech-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid;
+    border-left: 1px solid;
   }
 
-  .body-6 {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 400;
-    text-wrap: pretty;
+  .tech-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
   }
 
-  .button-lg {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  /* Grade técnica de fundo. Duas escalas sobrepostas (fina 32px, grossa
+     160px), traçadas em RGB com alfa baixo para não virar papel milimetrado. */
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, rgba(94, 200, 240, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(94, 200, 240, 0.045) 1px, transparent 1px),
+      linear-gradient(to right, rgba(94, 200, 240, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(94, 200, 240, 0.07) 1px, transparent 1px);
+    background-size:
+      32px 32px,
+      32px 32px,
+      160px 160px,
+      160px 160px;
   }
 
-  .button-md {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
+  /* Halo radial. Usado com parcimônia: no máximo um por seção.
+     É o que impede o dark de virar um bloco morto de preto. */
+  .tech-halo {
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 0%,
+      rgba(61, 220, 151, 0.1),
+      transparent 70%
+    );
   }
 
-  .button-sm {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 600;
+  /* Cabeçalho de seção estilo console: um traço horizontal que se
+     estende da esquerda, com um nó quadrado na ponta. */
+  .tech-rule {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      var(--color-signal) 0%,
+      var(--color-prumo-line-bright) 22%,
+      transparent 100%
+    );
   }
 
-  .button-xsm {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 600;
-  }
-
-  .caption-1 {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
-  }
-
-  .caption-2 {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 400;
-  }
-
-  .caption-3 {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 600;
-  }
-
-  .caption-4 {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 500;
-  }
-
-  .caption-5 {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 400;
-  }
-
-  /* B5 — gradiente é permitido APENAS no texto do hero, nunca no fundo */
+  /* Texto com gradiente no hero. O segundo ponto é o verde-sinal CLAREADO: o signal puro
+     (#3ddc97) sobre o fundo escuro fica com contraste ~10:1, mas a metade direita do
+     gradiente precisa de um tom que não apague em telas ruins. #7df3bf mantém a leitura
+     do verde e sobe o contraste. */
   .hero-heading-gradient {
     background-image: linear-gradient(
-      to right,
-      var(--color-prumo-graphite),
-      #6b6f6b
+      100deg,
+      var(--color-ink) 0%,
+      var(--color-ink) 55%,
+      #7df3bf 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -276,30 +326,60 @@
 }
 
 @layer utilities {
-  /* B9 — estado ativo com feedback físico, conforme a skill */
   .press {
     transition:
       transform 300ms var(--ease-prumo),
       background-color 300ms var(--ease-prumo),
       color 300ms var(--ease-prumo),
-      border-color 300ms var(--ease-prumo);
+      border-color 300ms var(--ease-prumo),
+      box-shadow 300ms var(--ease-prumo);
   }
 
   .press:active {
     transform: scale(0.98);
   }
 
-  /* Barra de carregamento do botão de envio (B9: skeleton, nunca spinner circular) */
-  @keyframes loading {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(200%);
-    }
+  /* Botão primário com glow. O brilho é a assinatura de energia do sistema:
+     aparece no hover, some no repouso. Contido, nunca neon de vitrine. */
+  .glow-signal {
+    box-shadow:
+      0 0 0 1px rgba(61, 220, 151, 0.25),
+      0 0 24px -6px var(--color-signal-glow);
   }
 
-  /* B7 — reveal de seção: sobe 32px e aparece, uma vez só */
+  .glow-signal:hover {
+    box-shadow:
+      0 0 0 1px rgba(61, 220, 151, 0.45),
+      0 0 34px -4px var(--color-signal-glow);
+  }
+
+  /* Barra de carregamento do botão de envio */
+  @keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+
+  /* Pulso do indicador de status */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.82); }
+  }
+
+  /* Varredura: uma linha de luz descendo pelo painel, uma vez, ao revelar.
+     Simula leitura de scanner sem ser parallax nem loop infinito. */
+  @keyframes scanline {
+    0% { transform: translateY(-100%); opacity: 0; }
+    12% { opacity: 0.9; }
+    88% { opacity: 0.9; }
+    100% { transform: translateY(1200%); opacity: 0; }
+  }
+
+  /* Preenchimento de barra horizontal, da esquerda para a direita. */
+  @keyframes bar-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
   .reveal {
     opacity: 0;
     transform: translateY(32px);
@@ -313,9 +393,30 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Revelação em cascata para grades: cada filho entra 70ms depois do anterior.
+     Só anima quando o pai está visível, via [data-visible]. */
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 600ms var(--ease-prumo),
+      transform 600ms var(--ease-prumo);
+  }
+
+  .stagger[data-visible='true'] > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stagger[data-visible='true'] > *:nth-child(1) { transition-delay: 0ms; }
+  .stagger[data-visible='true'] > *:nth-child(2) { transition-delay: 70ms; }
+  .stagger[data-visible='true'] > *:nth-child(3) { transition-delay: 140ms; }
+  .stagger[data-visible='true'] > *:nth-child(4) { transition-delay: 210ms; }
+  .stagger[data-visible='true'] > *:nth-child(5) { transition-delay: 280ms; }
+  .stagger[data-visible='true'] > *:nth-child(6) { transition-delay: 350ms; }
 }
 
-/* B7 / B11 — sob prefers-reduced-motion nada se move: só opacidade, ou nada */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -331,6 +432,11 @@
   }
 
   .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stagger > * {
     opacity: 1;
     transform: none;
   }

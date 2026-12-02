@@ -1,7 +1,7 @@
-// language: TypeScript, file: src/components/CredibilityStrip.tsx, target: Página Prumo
-// Faixa de credibilidade. Nenhum número inventado: cada valor é placeholder marcado
-// com o componente Placeholder, então não há como um indicador demonstrativo passar
-// por resultado apurado.
+// language: TypeScript, file: src/components/CredibilityStrip.tsx, target: Página Prumo (dark-tech)
+// Faixa de credibilidade. Nenhum número inventado: cada valor é placeholder marcado.
+// No dark a faixa vira uma régua de instrumento: quatro leituras em mono, separadas por
+// hairlines, com o valor em destaque. É a primeira prova depois do hero.
 
 import { CREDIBILITY_STRIP } from '../data/site'
 import { Placeholder } from './ui/Placeholder'
@@ -11,22 +11,32 @@ export function CredibilityStrip() {
   const { ref, isVisible } = useReveal<HTMLDivElement>({ threshold: 0.2 })
 
   return (
-    <section id="credibilidade" aria-label="Credibilidade" className="bg-prumo-offwhite px-24 sm:px-32">
+    <section
+      id="credibilidade"
+      aria-label="Credibilidade"
+      className="relative bg-prumo-base px-24 sm:px-32"
+    >
       <div className="mx-auto max-w-[1280px]">
         <div
           ref={ref}
           data-visible={isVisible}
-          className="reveal flex flex-col gap-40 rounded-2xl border border-prumo-graphite/12 bg-white px-32 py-40 sm:px-48 sm:py-48"
+          className="reveal tech-panel tech-corners flex flex-col gap-32 rounded-xl px-24 py-32 sm:px-40 sm:py-40"
         >
-          <p className="heading-6 max-w-[820px] text-prumo-graphite">
+          <p className="heading-6 max-w-[820px] text-ink">
             {CREDIBILITY_STRIP.statement}
           </p>
 
-          <dl className="grid grid-cols-2 gap-x-32 gap-y-32 border-t border-prumo-line pt-40 lg:grid-cols-4">
-            {CREDIBILITY_STRIP.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-12">
-                <dt className="caption-4 text-prumo-graphite/55">{stat.label}</dt>
-                <dd className="title-1 tabular-nums text-prumo-forest">
+          {/* Régua de leituras: hairline entre colunas, valor em mono tabular. */}
+          <dl className="grid grid-cols-2 gap-24 border-t border-prumo-line pt-32 lg:grid-cols-4 lg:gap-0">
+            {CREDIBILITY_STRIP.stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`flex flex-col gap-8 ${
+                  index > 0 ? 'lg:border-l lg:border-prumo-line lg:pl-32' : ''
+                }`}
+              >
+                <dt className="tech-label text-ink-faint">{stat.label}</dt>
+                <dd className="tech-value text-xl leading-7 font-medium text-signal">
                   <Placeholder value={stat.value} />
                 </dd>
               </div>

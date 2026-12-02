@@ -29,7 +29,7 @@ export function Prose({ text, className = '', as = 'p' }: ProseProps) {
       <span
         key={index}
         title="Dado demonstrativo. Substituir pelo valor real antes de publicar."
-        className="whitespace-nowrap rounded-sm border border-dashed border-prumo-neutral/60 bg-prumo-sage/20 px-1 font-medium text-prumo-forest"
+        className="tech-value inline-block max-w-full break-all rounded-sm border border-dashed border-amber-400/50 bg-amber-400/10 px-4 text-[0.85em] font-medium text-amber-200/95"
       >
         {part}
       </span>

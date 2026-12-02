@@ -1,6 +1,7 @@
-// language: TypeScript, file: src/components/ui/Button.tsx, target: Página Prumo
-// Botão único do sistema. Estado ativo com scale(0.98) conforme B9, foco visível
-// herdado do :focus-visible global, e nenhuma transição com curva default do browser (B7).
+// language: TypeScript, file: src/components/ui/Button.tsx, target: Página Prumo (dark-tech)
+// Botão único do sistema. No tema dark a variante primária carrega o glow do verde-sinal:
+// o brilho é a assinatura de energia do sistema e só aparece em elemento acionável.
+// Foco visível herdado do :focus-visible global, e nenhuma transição com curva default.
 
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
@@ -18,22 +19,23 @@ type ButtonProps = {
   | ({ as: 'a' } & React.AnchorHTMLAttributes<HTMLAnchorElement>)
 )
 
-/** B2: botão principal com 8px vertical e 12px horizontal, crescendo com o tamanho. */
 const sizeClasses: Record<Size, string> = {
-  sm: 'px-12 py-8 gap-8 button-sm',
-  md: 'px-16 py-12 gap-8 button-md',
-  lg: 'px-24 py-16 gap-12 button-lg',
+  sm: 'px-16 py-8 gap-8 button-sm',
+  md: 'px-24 py-12 gap-8 button-md',
+  lg: 'px-32 py-16 gap-12 button-lg',
 }
 
+/* Contraste conferido sobre #0a0e13: primary = verde-sinal com texto void (AAA),
+   secondary = hairline clara com texto ink, ghost = só hover, inverse = branco cheio. */
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-prumo-forest text-white hover:bg-prumo-forest-deep border border-prumo-forest hover:border-prumo-forest-deep',
+    'bg-signal text-void border border-signal glow-signal hover:bg-signal-dim hover:border-signal-dim',
   secondary:
-    'bg-transparent text-prumo-graphite border border-prumo-graphite/25 hover:border-prumo-graphite/60 hover:bg-prumo-graphite/[0.04]',
+    'bg-prumo-panel text-ink border border-prumo-line-bright hover:border-ice/50 hover:bg-prumo-elevated',
   ghost:
-    'bg-transparent text-prumo-graphite border border-transparent hover:bg-prumo-graphite/[0.05]',
+    'bg-transparent text-ink-muted border border-transparent hover:bg-white/[0.05] hover:text-ink',
   inverse:
-    'bg-white text-prumo-forest border border-white hover:bg-prumo-offwhite hover:border-prumo-offwhite',
+    'bg-ink text-void border border-ink hover:bg-white hover:border-white',
 }
 
 export function Button({
@@ -47,7 +49,7 @@ export function Button({
   const classes = [
     'inline-flex items-center justify-center text-center',
     'rounded-lg press cursor-pointer select-none',
-    'disabled:opacity-55 disabled:cursor-not-allowed disabled:pointer-events-none',
+    'disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
     sizeClasses[size],
     variantClasses[variant],
     className,

@@ -18,7 +18,7 @@ import { Footer } from './components/Footer'
 
 export default function App() {
   return (
-    <div className="min-h-dvh bg-prumo-offwhite">
+    <div className="min-h-dvh bg-prumo-base">
       <Navbar />
 
       <main id="conteudo">
